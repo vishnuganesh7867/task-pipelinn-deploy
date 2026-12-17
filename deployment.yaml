@@ -1,0 +1,62 @@
+
+# 1. Application Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vishnu
+---
+# 2. Ingress Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vishnu-ingress
+---
+# 3. Application Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vishnu-deployment
+  namespace: vishnu
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vishnu
+  template:
+    metadata:
+      labels:
+        app: vishnu
+    spec:
+      containers:
+      - name: vishnu-container
+        image: vishnutraingacr.azurecr.io/vishnuimage:28
+        ports:
+        - containerPort: 80
+---
+# 4. ClusterIP Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: vishnu-clusterip
+  namespace: vishnu
+spec:
+  type: ClusterIP
+  selector:
+    app: vishnu
+  ports:
+  - port: 80
+    targetPort: 80
+---
+# 5. LoadBalancer Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: vishnu-lb
+  namespace: vishnu
+spec:
+  type: LoadBalancer
+  selector:
+    app: vishnu
+  ports:
+  - port: 80
+    targetPort: 80
