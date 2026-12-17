@@ -26,5 +26,23 @@ stages:
               command: 'buildAndPush'
               Dockerfile: '**/Dockerfile'
 
+  - stage: deploystage
+    displayName: k8deploystage
+    jobs:
+      - job: deployjob
+        displayName: k8deployjob
+        steps:
+          - task: KubernetesManifest@1
+            inputs:
+              action: 'deploy'
+              connectionType: 'azureResourceManager'
+              azureSubscriptionConnection: 'Azure subscription 1(61d00a3e-7999-47d5-98cf-1ad357a75f2e)'
+              azureResourceGroup: 'vishnu-rsg'
+              kubernetesCluster: 'vishnu-aks'
+              useClusterAdmin: true
+              namespace: 'vishnu'
+              manifests: '$(Build.sourcesDirectory)/*.yaml'
+
+
 
 
