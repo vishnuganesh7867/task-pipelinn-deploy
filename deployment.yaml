@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
       - name: vishnu-container
-        image: vishnutraingacr.azurecr.io/vishnuimage:28
+        image: sreenivalusuacr.azurecr.io/bigboss:v1
         ports:
         - containerPort: 80
 ---
